@@ -658,53 +658,6 @@ wheels = [
 ]
 
 [[package]]
-name = "community-provider-template"
-version = "0.0.0"
-source = { virtual = "." }
-
-[package.dev-dependencies]
-dev = [
-    { name = "aiosendspin", extra = ["server"] },
-    { name = "av" },
-    { name = "codespell" },
-    { name = "music-assistant" },
-    { name = "mypy" },
-    { name = "pre-commit" },
-    { name = "pytest" },
-    { name = "pytest-aiohttp" },
-    { name = "pytest-timeout" },
-    { name = "ruff" },
-    { name = "soxr" },
-]
-sendspin = [
-    { name = "aiosendspin", extra = ["server"] },
-    { name = "av" },
-    { name = "soxr" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "aiosendspin", extras = ["server"], specifier = "==14.0.0" },
-    { name = "av", specifier = "==19.0.2" },
-    { name = "codespell", specifier = "==2.4.3" },
-    { name = "music-assistant", git = "https://github.com/music-assistant/server?rev=2.12.0.dev2026121803" },
-    { name = "mypy", specifier = "==2.3.0" },
-    { name = "pre-commit", specifier = "==4.6.2" },
-    { name = "pytest", specifier = "==9.1.1" },
-    { name = "pytest-aiohttp", specifier = "==1.1.1" },
-    { name = "pytest-timeout", specifier = "==2.4.0" },
-    { name = "ruff", specifier = "==0.16.5" },
-    { name = "soxr", specifier = "==1.1.0" },
-]
-sendspin = [
-    { name = "aiosendspin", extras = ["server"], specifier = "==14.0.0" },
-    { name = "av", specifier = "==19.0.2" },
-    { name = "soxr", specifier = "==1.1.0" },
-]
-
-[[package]]
 name = "cpace"
 version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1547,6 +1500,53 @@ version = "2.17.407"
 source = { url = "https://github.com/music-assistant/frontend/releases/download/2.17.407/music_assistant_frontend-2.17.407-py3-none-any.whl" }
 wheels = [
     { url = "https://github.com/music-assistant/frontend/releases/download/2.17.407/music_assistant_frontend-2.17.407-py3-none-any.whl", hash = "sha256:493c2dae4d947b7922a73982d2888bdb7c5b25bc98422626790878294e9b701f" },
+]
+
+[[package]]
+name = "music-assistant-klassikradio"
+version = "0.0.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "aiosendspin", extra = ["server"] },
+    { name = "av" },
+    { name = "codespell" },
+    { name = "music-assistant" },
+    { name = "mypy" },
+    { name = "pre-commit" },
+    { name = "pytest" },
+    { name = "pytest-aiohttp" },
+    { name = "pytest-timeout" },
+    { name = "ruff" },
+    { name = "soxr" },
+]
+sendspin = [
+    { name = "aiosendspin", extra = ["server"] },
+    { name = "av" },
+    { name = "soxr" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "aiosendspin", extras = ["server"], specifier = "==14.0.0" },
+    { name = "av", specifier = "==19.0.2" },
+    { name = "codespell", specifier = "==2.4.3" },
+    { name = "music-assistant", git = "https://github.com/music-assistant/server?rev=2.12.0.dev2026121803" },
+    { name = "mypy", specifier = "==2.3.0" },
+    { name = "pre-commit", specifier = "==4.6.2" },
+    { name = "pytest", specifier = "==9.1.1" },
+    { name = "pytest-aiohttp", specifier = "==1.1.1" },
+    { name = "pytest-timeout", specifier = "==2.4.0" },
+    { name = "ruff", specifier = "==0.16.5" },
+    { name = "soxr", specifier = "==1.1.0" },
+]
+sendspin = [
+    { name = "aiosendspin", extras = ["server"], specifier = "==14.0.0" },
+    { name = "av", specifier = "==19.0.2" },
+    { name = "soxr", specifier = "==1.1.0" },
 ]
 
 [[package]]

@@ -1,0 +1,12 @@
+{
+  "type": "music",
+  "domain": "klassikradio",
+  "stage": "alpha",
+  "name": "Klassik Radio Plus",
+  "description": "Stream the live stations and premium channels of Klassik Radio Plus.",
+  "codeowners": ["@duts-ke"],
+  "provides": ["radio", "track"],
+  "requirements": [],
+  "documentation": "https://github.com/duts-ke/music-assistant-klassikradio#readme",
+  "multi_instance": false
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "itemType": "category",
+    "id": 1,
+    "title": "Live Stations",
+    "format": "section-radio-stations",
+    "type": "fixed-category",
+    "image": null,
+    "slug": "radio-stations",
+    "url": "https://klassikradioplus.de/en/category/radio-stations"
+  },
+  {
+    "itemType": "category",
+    "id": 2,
+    "title": "Recently Played",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "recently-played",
+    "url": "https://klassikradioplus.de/en/category/recently-played"
+  },
+  {
+    "itemType": "category",
+    "id": 47,
+    "title": "Wonderful Christmas Time!",
+    "format": "section-l",
+    "type": "category",
+    "image": null,
+    "slug": "wonderful-christmas-time",
+    "url": "https://klassikradioplus.de/en/category/wonderful-christmas-time"
+  },
+  {
+    "itemType": "category",
+    "id": 57,
+    "title": "Moods",
+    "format": "category-group",
+    "type": "category-group",
+    "image": null,
+    "slug": "moods",
+    "url": "https://klassikradioplus.de/en/category/moods"
+  },
+  {
+    "itemType": "category",
+    "id": 4,
+    "title": "The Concert - Listen Now",
+    "format": "section-l",
+    "type": "category",
+    "image": null,
+    "slug": "the-concert-listen-now",
+    "url": "https://klassikradioplus.de/en/category/the-concert-listen-now"
+  },
+  {
+    "itemType": "category",
+    "id": 8,
+    "title": "Most Wanted",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "most-wanted",
+    "url": "https://klassikradioplus.de/en/category/most-wanted"
+  },
+  {
+    "itemType": "category",
+    "id": 46,
+    "title": "Christmas",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "christmas",
+    "url": "https://klassikradioplus.de/en/category/christmas"
+  },
+  {
+    "itemType": "category",
+    "id": 16,
+    "title": "Show",
+    "format": "section-l",
+    "type": "category",
+    "image": null,
+    "slug": "show",
+    "url": "https://klassikradioplus.de/en/category/show"
+  },
+  {
+    "itemType": "category",
+    "id": 54,
+    "title": "Best of Klassik Radio",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "best-of-klassik-radio",
+    "url": "https://klassikradioplus.de/en/category/best-of-klassik-radio"
+  },
+  {
+    "itemType": "category",
+    "id": 30,
+    "title": "Soundtracks, Film & Games Music",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "soundtracks-film-games-music",
+    "url": "https://klassikradioplus.de/en/category/soundtracks-film-games-music"
+  },
+  {
+    "itemType": "category",
+    "id": 31,
+    "title": "New Beats Radio Release",
+    "format": "section-l",
+    "type": "category",
+    "image": null,
+    "slug": "new-beats-radio-release",
+    "url": "https://klassikradioplus.de/en/category/new-beats-radio-release"
+  },
+  {
+    "itemType": "category",
+    "id": 40,
+    "title": "Lounge & Electronic Music",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "lounge-electronic-music",
+    "url": "https://klassikradioplus.de/en/category/lounge-electronic-music"
+  },
+  {
+    "itemType": "category",
+    "id": 19,
+    "title": "Jazz",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "jazz",
+    "url": "https://klassikradioplus.de/en/category/jazz"
+  },
+  {
+    "itemType": "category",
+    "id": 26,
+    "title": "New Classics",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "new-classics",
+    "url": "https://klassikradioplus.de/en/category/new-classics"
+  },
+  {
+    "itemType": "category",
+    "id": 34,
+    "title": "Wellness, Yoga & Spa",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "wellness-yoga-spa",
+    "url": "https://klassikradioplus.de/en/category/wellness-yoga-spa"
+  },
+  {
+    "itemType": "category",
+    "id": 41,
+    "title": "Pop & World Music",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "pop-world-music",
+    "url": "https://klassikradioplus.de/en/category/pop-world-music"
+  },
+  {
+    "itemType": "category",
+    "id": 21,
+    "title": "Great Composers",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "great-composers",
+    "url": "https://klassikradioplus.de/en/category/great-composers"
+  },
+  {
+    "itemType": "category",
+    "id": 35,
+    "title": "Classical World",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "classical-world",
+    "url": "https://klassikradioplus.de/en/category/classical-world"
+  },
+  {
+    "itemType": "category",
+    "id": 18,
+    "title": "Instruments",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "instruments",
+    "url": "https://klassikradioplus.de/en/category/instruments"
+  },
+  {
+    "itemType": "category",
+    "id": 3,
+    "title": "Dream & Relax",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "dream-relax",
+    "url": "https://klassikradioplus.de/en/category/dream-relax"
+  },
+  {
+    "itemType": "category",
+    "id": 5,
+    "title": "Energy & Good Vibes",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "energy-good-vibes",
+    "url": "https://klassikradioplus.de/en/category/energy-good-vibes"
+  },
+  {
+    "itemType": "category",
+    "id": 42,
+    "title": "Work & Focus",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "work-focus",
+    "url": "https://klassikradioplus.de/en/category/work-focus"
+  },
+  {
+    "itemType": "category",
+    "id": 38,
+    "title": "Kids & Family",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "kids-family",
+    "url": "https://klassikradioplus.de/en/category/kids-family"
+  },
+  {
+    "itemType": "category",
+    "id": 37,
+    "title": "Romantic",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "romantic",
+    "url": "https://klassikradioplus.de/en/category/romantic"
+  },
+  {
+    "itemType": "category",
+    "id": 33,
+    "title": "Together with Friends",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "together-with-friends",
+    "url": "https://klassikradioplus.de/en/category/together-with-friends"
+  },
+  {
+    "itemType": "category",
+    "id": 56,
+    "title": "Car & Travel",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "car-travel",
+    "url": "https://klassikradioplus.de/en/category/car-travel"
+  },
+  {
+    "itemType": "category",
+    "id": 51,
+    "title": "Seasons",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "seasons",
+    "url": "https://klassikradioplus.de/en/category/seasons"
+  },
+  {
+    "itemType": "category",
+    "id": 13,
+    "title": "The True Story",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "the-true-story",
+    "url": "https://klassikradioplus.de/en/category/the-true-story"
+  },
+  {
+    "itemType": "category",
+    "id": 39,
+    "title": "Live in Concert Albums",
+    "format": "section-s",
+    "type": "category",
+    "image": null,
+    "slug": "live-in-concert-albums",
+    "url": "https://klassikradioplus.de/en/category/live-in-concert-albums"
+  }
+]

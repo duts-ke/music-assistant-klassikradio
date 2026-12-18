@@ -1,0 +1,38 @@
+{
+  "id": 43,
+  "title": "Piano Jazz",
+  "description": "Jazz without the piano... Hard to imagine. Many pioneers sit on the piano stool, from Duke Ellington to Keith Jarrett. Here, the best come together: a feast for every piano jazz lover.",
+  "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/piano-jazz-920-68b598e489a72889374576.jpg",
+  "type": "station",
+  "premium": true,
+  "favorite": false,
+  "categories": [
+    {
+      "id": 19,
+      "title": "Jazz"
+    },
+    {
+      "id": 18,
+      "title": "Instruments"
+    },
+    {
+      "id": 58,
+      "title": "Relax"
+    },
+    {
+      "id": 73,
+      "title": "Jazz Moods"
+    }
+  ],
+  "regions": null,
+  "alexa_title_synonyms": [
+    "Jazz Piano"
+  ],
+  "sharing_link": "https://klassikradioplus.de/en/station/piano-jazz?station-id=43",
+  "news": {
+    "title": "Deutschland News",
+    "subtitle": "Deutschland News etwa zur vollen Stunde",
+    "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+    "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+  }
+}

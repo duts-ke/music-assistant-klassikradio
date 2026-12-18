@@ -1,0 +1,15 @@
+# Changelog
+
+Semantic versioning; a release is a GitHub release whose tag is the version.
+
+## 0.1.0
+
+First public release, ported from a private repository.
+
+- Log in with a Klassik Radio Plus account.
+- Browse the catalogue by category, including sub categories such as Moods.
+- Search the stations you have browsed by name.
+- Play the live stations and free channels; premium channels play as a feed of songs for premium
+  accounts.
+- Calls to the service go through a throttler, honour its requests to wait and never walk the
+  catalogue for one action.

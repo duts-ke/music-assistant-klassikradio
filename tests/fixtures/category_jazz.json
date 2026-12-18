@@ -1,0 +1,565 @@
+{
+  "id": 19,
+  "title": "Jazz",
+  "format": "section-s",
+  "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/fallback/krs-category.jpg",
+  "type": "category",
+  "slug": "jazz",
+  "url": "https://klassikradioplus.de/category/jazz",
+  "categories": [],
+  "stations": [
+    {
+      "id": 291,
+      "title": "Smooth Jazz",
+      "description": "Smooth and relaxed as jazz can be. Easy listening music with groove and soul that simply puts you in a good mood.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/krs-smoothjazz-920-6ae32b046f337139408433.jpg",
+      "type": "station",
+      "premium": false,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 5,
+          "title": "Energy & Good Vibes"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 8,
+          "title": "Most Wanted"
+        },
+        {
+          "id": 59,
+          "title": "Feel Good"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "stream_url": "https://stream.klassikradio.de/smooth/aac-128/select/",
+      "metadata_url": "wss://api.streamabc.net/metadata/channel/klassikr-smooth",
+      "sharing_link": "https://klassikradioplus.de/en/station/smooth-jazz?station-id=291",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 43,
+      "title": "Piano Jazz",
+      "description": "Jazz without the piano... Hard to imagine. Many pioneers sit on the piano stool, from Duke Ellington to Keith Jarrett. Here, the best come together: a feast for every piano jazz lover.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/piano-jazz-920-68b598e489a72889374576.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 18,
+          "title": "Instruments"
+        },
+        {
+          "id": 58,
+          "title": "Relax"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [
+        "Jazz Piano"
+      ],
+      "sharing_link": "https://klassikradioplus.de/en/station/piano-jazz?station-id=43",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 269,
+      "title": "Dinner Jazz",
+      "description": "Relaxed, smooth jazz with a pinch of romance. Your soundtrack for dinner and drinks afterwards.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/dinner-jazz-65ae42898dc6f485873092-65cdeafe532bd017031407.jpg",
+      "type": "station",
+      "premium": false,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 8,
+          "title": "Most Wanted"
+        },
+        {
+          "id": 33,
+          "title": "Together with Friends"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 64,
+          "title": "Cooking and Dining"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "stream_url": "https://stream.klassikradio.de/dinnerjazz/aac-128/select/",
+      "metadata_url": "wss://api.streamabc.net/metadata/channel/klr_5onrt7sbxhi_qq9e",
+      "sharing_link": "https://klassikradioplus.de/en/station/dinner-jazz?station-id=269",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 33,
+      "title": "Bar Jazz",
+      "description": "Enjoy the evening after work, have a drink with friends, and let time stand still. A jazz band plays in the background. With blue notes, nostalgia, and plenty of feeling, Bar Jazz offers a relaxed atmosphere with the sounds of the 50s and 60s.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/bar-jazz-65ad4d5ad7eed239895278.jpg",
+      "type": "station",
+      "premium": false,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 64,
+          "title": "Cooking and Dining"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "stream_url": "https://stream.klassikradio.de/60iesbl/aac-128/select/",
+      "metadata_url": "wss://api.streamabc.net/metadata/channel/klr_t95u57a8jxa_j18b",
+      "sharing_link": "https://klassikradioplus.de/en/station/bar-jazz?station-id=33",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 347,
+      "title": "Cozy Jazz",
+      "description": "Time for peace and comfort with feel-good jazz. Warm melodies and gentle voices for relaxed evenings, sleepy mornings, and slowing down during the day.  Music that wraps itself around every moment like a cozy blanket.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/cozy-jazz-920-6971eab70e7b5584691424.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 72,
+          "title": "Cozy"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/cozy-jazz?station-id=347",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 26,
+      "title": "Good Time Jazz",
+      "description": "Let the Good Times Roll... Happy Jazz, Happy People!",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/good-time-jazz-920-6666ecd4ce98a634289381.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 5,
+          "title": "Energy & Good Vibes"
+        },
+        {
+          "id": 59,
+          "title": "Feel Good"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/good-time-jazz?station-id=26",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 30,
+      "title": "Cool and Blue",
+      "description": "Blue notes, cool sounds, easy and relaxed. Popular, contemporary jazz for a relaxed evening after work or an informal get-together.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/cool-blue-65ad4dcfaa803006905721.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 33,
+          "title": "Together with Friends"
+        },
+        {
+          "id": 58,
+          "title": "Relax"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/cool-and-blue?station-id=30",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 314,
+      "title": "Sunny Jazz",
+      "description": "Salt on your skin, sun on your face and laid-back jazz in your ears...",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/sunny-jazz-920-66629de79b6b9367479551.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 51,
+          "title": "Seasons"
+        },
+        {
+          "id": 59,
+          "title": "Feel Good"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [
+        "Summer Jazz",
+        "Summer Jazz Vibes",
+        "Sunny Day Jazz"
+      ],
+      "sharing_link": "https://klassikradioplus.de/en/station/sunny-jazz?station-id=314",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 268,
+      "title": "California Jazz",
+      "description": "Sea, beach, sun: come with us to the coasts of California and feel this carefree attitude to life that can only be found there. Casual grooving jazz and a cool atmosphere. Time out - free time - good time.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/california-jazz-920-65cf53049a0c3135399240.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 56,
+          "title": "Car & Travel"
+        },
+        {
+          "id": 66,
+          "title": "Travel"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/california-jazz?station-id=268",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 292,
+      "title": "Come Swing With Me",
+      "description": "Las Vegas flair and vocal jazz in widescreen format with the best big bands in the world: The Rat Pack around Frank Sinatra, jazz ladies like Ella Fitzgerald and the crooners of today provide swinging, rousing entertainment, because Swing Time is Good Time!",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/come-swing-with-me-920-6a1d295aecda1944066781.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 59,
+          "title": "Feel Good"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [
+        "Swing",
+        "Swing Think",
+        "Swing Sing",
+        "Swing Musik",
+        "Big Band Jazz",
+        "Frank Sinatra"
+      ],
+      "sharing_link": "https://klassikradioplus.de/en/station/swing-thing?station-id=292",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 31,
+      "title": "Rhythm & Blues",
+      "description": "The soul of the blues, the playfulness of jazz and the energy of rock 'n' roll: Let the Good Times Roll with rhythm & blues by Ray Charles, Ruth Brown, Fats Domino, Etta James and many more.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/rhythm-blues-659bbf61a747d631925652.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/rhythm-blues?station-id=31",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 32,
+      "title": "Jazz Voices",
+      "description": "Vocal jazz from yesterday to today, from Ella Fitzgerald and Frank Sinatra to Diana Krall and Gregory Porter.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/jazz-voices-65afa85a1af54813236469.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/jazz-voices?station-id=32",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 63,
+      "title": "Jazz Women",
+      "description": "Strong women - strong music! Female singers, instrumentalists, composers - without them, jazz would be different.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/jazz-women-659bf10e59032655643251.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/jazz-women?station-id=63",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 34,
+      "title": "Jazz Classics",
+      "description": "Timeless jazz for the soul. The greatest and most iconic pieces in jazz history, masterfully performed by legends such as Louis Armstrong, Miles Davis, John Coltrane, and Ella Fitzgerald. The perfect starting point for anyone eager to discover the beauty of jazz and unwind in style.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/jazz-classics-920-69a587f1eaaaa750409567.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "sharing_link": "https://klassikradioplus.de/en/station/jazz-classics?station-id=34",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 335,
+      "title": "Till Brönner Show",
+      "description": "Till Brönner mit seiner eigenen Radio-Show, exklusiv für Klassik Radio. Deutschlands erfolgreichster Jazzmusiker präsentiert in der 2-stündigen Sendung nicht nur seine größten Hits und Lieblingsmusik, sondern gibt Einblicke in die Welt des Jazz - immer wieder plaudert er auch aus dem Nähkästchen. Hören Sie hier die aktuelle Show vom letzten Freitag, 20:00 Uhr.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/till-broenner-show-920-6863ebdee882d217104696.jpg",
+      "type": "station",
+      "premium": true,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        },
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 16,
+          "title": "Show"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [
+        "Till Bronner",
+        "Till Brönner",
+        "Die Brönner Show"
+      ],
+      "sharing_link": "https://klassikradioplus.de/en/station/till-bronner-show?station-id=335",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    },
+    {
+      "id": 223,
+      "title": "Best of Till Brönner Show",
+      "description": "The best of the Till Brönner Show, curated by the star trumpeter himself: top-notch entertainment featuring pure jazz in all its diverse forms - from Frank Sinatra to bossa nova jazz and smooth jazz.",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/best-of-till-broenner-65a7f463bf0a1393792125.jpg",
+      "type": "station",
+      "premium": false,
+      "favorite": false,
+      "categories": [
+        {
+          "id": 19,
+          "title": "Jazz"
+        },
+        {
+          "id": 73,
+          "title": "Jazz Moods"
+        }
+      ],
+      "regions": null,
+      "alexa_title_synonyms": [],
+      "stream_url": "https://stream.klassikradio.de/tillbroenner/aac-128/select/",
+      "metadata_url": "wss://api.streamabc.net/metadata/channel/klassikr-tbroenner",
+      "sharing_link": "https://klassikradioplus.de/en/station/best-of-till-bronner-show?station-id=223",
+      "news": {
+        "title": "Deutschland News",
+        "subtitle": "Deutschland News etwa zur vollen Stunde",
+        "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+        "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+      }
+    }
+  ]
+}

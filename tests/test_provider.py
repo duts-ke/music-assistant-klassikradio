@@ -1,11 +1,93 @@
-"""Tests of the provider, loaded by a real server."""
+"""Tests of the provider on real answers of its API (tests/fixtures), loaded by a real server."""
 
-from music_assistant_models.enums import MediaType, ProviderTier
-from music_assistant_models.media_items import Track
+import asyncio
+import importlib
+import json
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+from unittest.mock import AsyncMock, MagicMock
+
+import aiohttp
+import pytest
+from music_assistant_models.enums import MediaType, ProviderTier, StreamType
+from music_assistant_models.errors import (
+    LoginFailed,
+    MediaNotFoundError,
+    RateLimited,
+    ResourceTemporarilyUnavailable,
+    UnplayableMediaError,
+)
+from music_assistant_models.media_items import BrowseFolder, Radio
 
 from music_assistant.mass import MusicAssistant
-from music_assistant.models.music_provider import MusicProvider
 from tests import DOMAIN
+
+if TYPE_CHECKING:
+    from music_assistant.providers.klassikradio.provider import KlassikRadioProvider
+
+FIXTURES = Path(__file__).parent / "fixtures"
+PIANO_JAZZ = "43"
+PAGE = '<script>window.__APP_CONFIG__ = {\n    "API_KEY": "public-key",\n};</script>'
+
+
+def _fixture(name: str) -> Any:
+    """Return an answer of the API that was recorded."""
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def _answer(path: str) -> Any:
+    """Answer an API path from the fixtures; categories without a fixture are empty."""
+    if path.startswith("private/catalogue"):
+        return _fixture("catalogue")
+    if path.startswith("private/songs/"):
+        return _fixture("songs")
+    if path.startswith("private/song-url/"):
+        return _fixture("song_url")
+    slug = path.removeprefix("private/category/")
+    if (FIXTURES / f"category_{slug}.json").exists():
+        return _fixture(f"category_{slug}")
+    return {"slug": slug, "categories": [], "stations": []}
+
+
+@pytest.fixture
+def module(mass: MusicAssistant) -> Any:
+    """Return the module of the provider, which the server imported when it started."""
+    return importlib.import_module(f"music_assistant.providers.{DOMAIN}.provider")
+
+
+@pytest.fixture
+def calls(module: Any, monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Answer the web player and its API from the fixtures; return the paths asked for."""
+    asked: list[str] = []
+
+    async def page(self: KlassikRadioProvider) -> str:
+        return PAGE
+
+    async def request(
+        self: KlassikRadioProvider, method: str, path: str, accept: str = "", **kwargs: Any
+    ) -> Any:
+        if path == "login_check":
+            return {"token": "jwt", "user_profile": {"subscription": {"type": "premium"}}}
+        asked.append(path)
+        return _answer(path)
+
+    monkeypatch.setattr(module.KlassikRadioProvider, "_load_page", page)
+    monkeypatch.setattr(module.KlassikRadioProvider, "_request", request)
+    return asked
+
+
+@pytest.fixture
+async def provider(mass: MusicAssistant, module: Any, calls: list[str]) -> KlassikRadioProvider:
+    """Return the provider, set up through its setup flow with an account the API accepts."""
+    step = await mass.config.setup_provider(DOMAIN)
+    step = await mass.config.submit_setup_flow(
+        step.flow_id, {"username": "listener", "password": "secret"}
+    )
+    assert step.result is not None
+    prov = mass.get_provider(step.result["instance_id"])
+    assert isinstance(prov, module.KlassikRadioProvider)
+    calls.clear()
+    return prov
 
 
 async def test_provider_loads(mass: MusicAssistant) -> None:
@@ -13,22 +95,194 @@ async def test_provider_loads(mass: MusicAssistant) -> None:
     assert mass.get_provider_manifest(DOMAIN).tier == ProviderTier.COMMUNITY
 
 
-async def test_search_and_stream(mass: MusicAssistant) -> None:
-    """An added provider finds a track and streams its audio."""
-    step = await mass.config.setup_provider(DOMAIN)
-    assert step.result is not None
-    provider = mass.get_provider(step.result["instance_id"])
-    assert isinstance(provider, MusicProvider)
+async def test_login_reads_api_key_and_subscription(provider: KlassikRadioProvider) -> None:
+    """The setup logged in: the client key comes from the page, premium from the account."""
+    assert provider._api_key == "public-key"
+    assert provider._token == "jwt"
+    assert provider.premium
 
-    result = await provider.search("a4", [MediaType.TRACK])
-    assert [track.name for track in result.tracks] == ["Tone A4"]
-    track = result.tracks[0]
-    assert isinstance(track, Track)
 
-    details = await provider.get_stream_details(track.item_id, MediaType.TRACK)
-    audio = provider.get_audio_stream(details)
-    chunk = await anext(audio)
-    await audio.aclose()
-    assert details.audio_format.bit_depth is not None
-    # one second of stereo audio
-    assert len(chunk) == details.audio_format.sample_rate * details.audio_format.bit_depth // 8 * 2
+async def test_browse_root_is_one_request(provider: KlassikRadioProvider, calls: list[str]) -> None:
+    """The root lists the categories of the home page without opening each of them."""
+    items = await provider.browse("klassikradio://")
+    assert all(isinstance(item, BrowseFolder) for item in items)
+    assert items[0].name == "Live Stations"
+    assert items[0].path == "klassikradio://radio-stations"
+    assert calls == ["private/catalogue?platform=web"]
+
+
+async def test_browsed_category_gives_the_root_its_picture(provider: KlassikRadioProvider) -> None:
+    """A category that was opened shows its picture at the root."""
+    assert (await provider.browse("klassikradio://"))[0].image is None
+    await provider.browse("klassikradio://radio-stations")
+    image = (await provider.browse("klassikradio://"))[0].image
+    assert image
+    assert image.path.endswith(".jpg")
+    assert "/fallback/" not in image.path
+
+
+async def test_browse_category_group_lists_sub_categories(provider: KlassikRadioProvider) -> None:
+    """A group of categories lists its sub categories with their pictures."""
+    items = await provider.browse("klassikradio://moods")
+    assert items
+    assert all(isinstance(item, BrowseFolder) for item in items)
+    assert items[0].path.startswith("klassikradio://moods/")
+    assert all(item.image and "/images/categories/" in item.image.path for item in items)
+
+
+async def test_browse_category_lists_stations(provider: KlassikRadioProvider) -> None:
+    """A category lists its stations."""
+    items = await provider.browse("klassikradio://moods/jazz")
+    assert all(isinstance(item, Radio) for item in items)
+    smooth = next(item for item in items if item.name == "Smooth Jazz")
+    assert smooth.metadata.images
+    assert next(iter(smooth.provider_mappings)).available
+
+
+async def test_station_lookup_asks_nothing(
+    provider: KlassikRadioProvider, calls: list[str]
+) -> None:
+    """A station that was browsed is found again without a request, never by a walk."""
+    await provider.browse("klassikradio://moods/jazz")
+    calls.clear()
+    assert (await provider.get_radio(PIANO_JAZZ)).name
+    assert calls == []
+    with pytest.raises(MediaNotFoundError):
+        await provider.get_radio("999999")
+    assert calls == []
+
+
+async def test_known_stations_survive_a_restart(
+    mass: MusicAssistant, provider: KlassikRadioProvider
+) -> None:
+    """The stations that were browsed are kept, so the library plays after a restart."""
+    await provider.browse("klassikradio://moods/jazz")
+    await mass.unload_provider(provider.instance_id)
+    await mass.load_provider(provider.instance_id)
+    again = mass.get_provider(provider.instance_id)
+    assert isinstance(again, type(provider))
+    assert (await again.get_radio(PIANO_JAZZ)).name
+
+
+async def test_live_station_streams_its_url(provider: KlassikRadioProvider) -> None:
+    """A live station streams from the address the API gives, without its tracking context."""
+    await provider.browse("klassikradio://radio-stations")
+    details = await provider.get_stream_details("1", MediaType.RADIO)
+    assert details.stream_type == StreamType.HTTP
+    assert details.path == "https://stream.klassikradio.de/klr-select/aac-128/select"
+
+
+async def test_premium_channel_is_a_dynamic_radio(provider: KlassikRadioProvider) -> None:
+    """A premium channel plays as its songs, not as a stream."""
+    await provider.browse("klassikradio://moods/jazz")
+    radio = await provider.get_radio(PIANO_JAZZ)
+    assert radio.is_dynamic
+    assert next(iter(radio.provider_mappings)).available
+    with pytest.raises(UnplayableMediaError):
+        await provider.get_stream_details(PIANO_JAZZ, MediaType.RADIO)
+
+
+async def test_premium_channel_needs_premium(provider: KlassikRadioProvider) -> None:
+    """A free account sees a premium channel as unavailable."""
+    await provider.browse("klassikradio://moods/jazz")
+    provider.premium = False
+    radio = await provider.get_radio(PIANO_JAZZ)
+    assert not next(iter(radio.provider_mappings)).available
+
+
+async def test_premium_channel_plays_its_songs(
+    provider: KlassikRadioProvider, calls: list[str]
+) -> None:
+    """The songs of a premium channel come with their details and a stream."""
+    tracks = await provider.get_dynamic_radio_tracks(PIANO_JAZZ)
+    assert len(tracks) == 6
+    stardust = tracks[0]
+    assert (stardust.item_id, stardust.name, stardust.duration) == ("88647", "Stardust", 189)
+    assert [artist.name for artist in stardust.artists] == ["Eric Rowland"]
+    assert stardust.album
+    assert stardust.album.name == "Stardust - Single"
+    assert stardust.metadata.images
+    # a song with several composers
+    assert [artist.name for artist in tracks[4].artists] == ["Jan Lundgren Trio", "Jan Lundgren"]
+    assert (await provider.get_track("88647")).name == "Stardust"
+    # Music Assistant looks up the artists and album of a track it plays
+    assert (await provider.get_artist(stardust.artists[0].item_id)).name == "Eric Rowland"
+    assert (await provider.get_album(stardust.album.item_id)).name == "Stardust - Single"
+    assert [t.name for t in await provider.get_album_tracks("Stardust - Single")] == ["Stardust"]
+
+    details = await provider.get_stream_details("88647", MediaType.TRACK)
+    assert details.stream_type == StreamType.HTTP
+    assert details.path.startswith("https://10024.dl.audalaxy.cloud/")
+    assert details.duration == 189
+    assert "private/song-url/88647/320" in calls
+
+
+async def test_served_songs_are_kept_within_a_limit(
+    provider: KlassikRadioProvider, module: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An endless channel does not grow the memory: the oldest songs are forgotten."""
+    monkeypatch.setattr(module, "MAX_SONGS", 3)
+    await provider.get_dynamic_radio_tracks(PIANO_JAZZ)
+    assert len(provider._songs) == 3
+    with pytest.raises(MediaNotFoundError):
+        await provider.get_track("88647")
+
+
+async def test_unknown_song(provider: KlassikRadioProvider) -> None:
+    """A song no channel served is not found."""
+    with pytest.raises(MediaNotFoundError):
+        await provider.get_track("1")
+
+
+async def test_search_finds_browsed_stations_by_name(provider: KlassikRadioProvider) -> None:
+    """Search covers the stations that were browsed, without a request."""
+    assert not (await provider.search("smooth", [MediaType.RADIO])).radio
+    await provider.browse("klassikradio://moods/jazz")
+    results = await provider.search("smooth", [MediaType.RADIO])
+    assert [radio.name for radio in results.radio] == ["Smooth Jazz"]
+
+
+async def test_expired_token_logs_in_once(
+    provider: KlassikRadioProvider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Calls that run into the same expired token log in once between them."""
+    expired = {"jwt": True}
+    logins = AsyncMock(side_effect=lambda: setattr(provider, "_token", "fresh"))
+
+    async def request(method: str, path: str, accept: str = "") -> Any:
+        if expired.get(provider._token or ""):
+            raise LoginFailed("expired")
+        return {"ok": path}
+
+    monkeypatch.setattr(provider, "_login", logins)
+    monkeypatch.setattr(provider, "_request", request)
+    answers = await asyncio.gather(provider._get("a"), provider._get("b"), provider._get("c"))
+    assert list(answers) == [{"ok": "a"}, {"ok": "b"}, {"ok": "c"}]
+    logins.assert_awaited_once()
+
+
+def _response(status: int, headers: dict[str, str] | None = None) -> MagicMock:
+    """Return the answer of the service with the given status."""
+    response = MagicMock(spec=aiohttp.ClientResponse)
+    response.status = status
+    response.headers = headers or {}
+    response.raise_for_status.side_effect = aiohttp.ClientResponseError(
+        MagicMock(), (), status=status
+    )
+    return response
+
+
+def test_rate_limit_is_honored(module: Any) -> None:
+    """A 429 raises the rate limit with the wait the service asks for."""
+    with pytest.raises(RateLimited) as limited:
+        module.KlassikRadioProvider._check_status(_response(429, {"Retry-After": "30"}))
+    assert limited.value.backoff_time == 30
+
+
+def test_a_refusal_is_not_retried(module: Any) -> None:
+    """A server error may pass; a refusal would only repeat."""
+    _unavailable = module._unavailable
+    error = aiohttp.ClientResponseError(MagicMock(), (), status=503)
+    assert isinstance(_unavailable(error), ResourceTemporarilyUnavailable)
+    error = aiohttp.ClientResponseError(MagicMock(), (), status=404)
+    assert not isinstance(_unavailable(error), ResourceTemporarilyUnavailable)
