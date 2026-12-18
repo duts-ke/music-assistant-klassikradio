@@ -34,7 +34,7 @@ package = false
 
 [[tool.uv.index]]
 explicit = true
-name = "music-assistant-klassikradio"
+name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 
 # the server takes torch from the CPU index; PyPI's Linux build pulls in gigabytes of GPU libraries
