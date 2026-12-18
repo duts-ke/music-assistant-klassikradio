@@ -1,7 +1,7 @@
 [project]
-name = "community-provider-template"
+name = "music-assistant-klassikradio"
 version = "0.0.0"
-description = "A community provider for Music Assistant"
+description = "A Music Assistant provider for Klassik Radio Plus"
 license = "Apache-2.0"
 requires-python = ">=3.14"
 dependencies = []
@@ -34,7 +34,7 @@ package = false
 
 [[tool.uv.index]]
 explicit = true
-name = "pytorch-cpu"
+name = "music-assistant-klassikradio"
 url = "https://download.pytorch.org/whl/cpu"
 
 # the server takes torch from the CPU index; PyPI's Linux build pulls in gigabytes of GPU libraries
@@ -129,6 +129,8 @@ convention = "pep257"
 [tool.ruff.lint.per-file-ignores]
 # command line scripts
 "scripts/**" = ["INP001", "T201"]
+# tests reach into the provider and fake the service with stand-ins that ignore their arguments
+"tests/**" = ["ARG001", "SLF001", "S105"]
 
 [tool.ruff.lint.flake8-pytest-style]
 fixture-parentheses = false
@@ -138,4 +140,5 @@ mark-parentheses = false
 known-first-party = ["music_assistant"]
 
 [tool.codespell]
-skip = "uv.lock,LICENSE,*/translations/*"
+# the fixtures are answers of the service, in German in part
+skip = "uv.lock,LICENSE,*/translations/*,*/fixtures/*"

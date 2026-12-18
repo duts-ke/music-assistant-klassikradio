@@ -1,0 +1,156 @@
+{
+  "id": 57,
+  "title": "Moods",
+  "format": "category-group",
+  "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/fallback/krs-category.jpg",
+  "type": "category-group",
+  "slug": "moods",
+  "url": "https://klassikradioplus.de/category/moods",
+  "categories": [
+    {
+      "id": 71,
+      "title": "Merry Christmas",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/weihnachten-6911d33d91cfb117536448.jpg",
+      "slug": "merry-christmas",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 58,
+      "title": "Relax",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/entspannen-67b3016c2fa51327976852.jpg",
+      "slug": "relax",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 72,
+      "title": "Cozy",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/cozy-neu-6a290cc95a7a3736327936.jpg",
+      "slug": "cozy",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 52,
+      "title": "Beats & Lounge",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/beats-stimmungen-988x462px-69777fdbc5431293835104.jpg",
+      "slug": "beats-lounge",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 65,
+      "title": "Wellness",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/wellness-67b301c39ac19527608391.jpg",
+      "slug": "wellness",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 61,
+      "title": "Focus",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/konzentration-67b3019160e85862043396.jpg",
+      "slug": "focus",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 59,
+      "title": "Feel Good",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/gute-laune-67b3017621915991340075.jpg",
+      "slug": "feel-good",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 64,
+      "title": "Cooking and Dining",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/essen-67b301b583998525203830.jpg",
+      "slug": "cooking-and-dining",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 62,
+      "title": "Melancholy",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/melancholie-67b3019d729e3444182045.jpg",
+      "slug": "melancholy",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 63,
+      "title": "Chillout",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/chillot-67b301aa1a6a7256909502.jpg",
+      "slug": "chillout",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 60,
+      "title": "Romance",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/romantik-67b30186bb2c5692126457.jpg",
+      "slug": "romance",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 66,
+      "title": "Travel",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/reise-67b301cc8420a724569040.jpg",
+      "slug": "travel",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 74,
+      "title": "Movie Music",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/filmmusik-69773237ade63705658554.jpg",
+      "slug": "movie-music",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 76,
+      "title": "Neoclassical",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/neoklassik-6977311c19716067788527.jpg",
+      "slug": "neoclassical",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 73,
+      "title": "Jazz Moods",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/jazz-moods-6977296b23f0b896159723.jpg",
+      "slug": "jazz-moods",
+      "url": "https://klassikradioplus.de/category/moods"
+    },
+    {
+      "id": 75,
+      "title": "Pop & World",
+      "format": "mood-category",
+      "type": "category",
+      "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/categories/pop-world-697729be43c3c047542503.jpg",
+      "slug": "pop-world",
+      "url": "https://klassikradioplus.de/category/moods"
+    }
+  ],
+  "stations": []
+}

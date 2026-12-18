@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "title": "Klassik Radio",
+  "description": "Our live radio program with music to relax and enjoy.",
+  "image": "https://krs3.fra1.cdn.digitaloceanspaces.com/images/stations/klassik-radio-920-678764f0ef64e929287336.jpg",
+  "type": "radio-station",
+  "premium": false,
+  "favorite": false,
+  "categories": [
+    {
+      "id": 1,
+      "title": "Radio Stations"
+    }
+  ],
+  "regions": [
+    "DE",
+    "INT",
+    "IT-BZ"
+  ],
+  "alexa_title_synonyms": [],
+  "stream_url": "https://stream.klassikradio.de/klr-select/aac-128/select",
+  "metadata_url": "wss://api.streamabc.net/metadata/channel/klr_tei9atukhsp_aptk",
+  "sharing_link": "https://klassikradioplus.de/en/station/klassik-radio?station-id=1",
+  "news": {
+    "title": "Deutschland News",
+    "subtitle": "Deutschland News etwa zur vollen Stunde",
+    "url": "https://api.streamabc.net/audiolibrary/file/content/nocache/klassikradio/News/Nachrichten_DE.mp3",
+    "image": "https://klassikradioplus.de/build/images/news-cover.jpg"
+  }
+}
