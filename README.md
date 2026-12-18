@@ -56,9 +56,12 @@ Radio) and boot a real server, so no account is needed.
 
 ## Releases
 
-A GitHub release whose tag is the version, such as `v0.1.0`. The
-[community catalog](https://github.com/music-assistant/community-catalog) picks it up. Notes are in
-[CHANGELOG.md](CHANGELOG.md).
+Commits on `main` follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`,
+`fix:`, `feat!:` for a breaking change). [release-please](https://github.com/googleapis/release-please)
+keeps a "release PR" open that bumps the version and the changelog; merging it creates the tag and
+the GitHub release, which the [community catalog](https://github.com/music-assistant/community-catalog)
+picks up. `v0.1.0` was tagged by hand as the first release. The repository setting Settings >
+Actions > General > "Allow GitHub Actions to create and approve pull requests" must be on.
 
 ## Licence
 
