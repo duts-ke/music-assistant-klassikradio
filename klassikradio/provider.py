@@ -53,6 +53,8 @@ CATALOGUE_CACHE_SECONDS = 6 * 3600
 # the stations and category pictures seen while browsing, kept for the lookups of the library
 KNOWN_CACHE_KEY = "known"
 KNOWN_CACHE_SECONDS = 90 * 24 * 3600
+# the service's own picture for a category without one
+FALLBACK_IMAGE = "https://krs3.fra1.cdn.digitaloceanspaces.com/images/fallback/krs-category.jpg"
 # the songs premium channels served, kept to look them up again
 MAX_SONGS = 500
 
@@ -313,12 +315,13 @@ class KlassikRadioProvider(MusicProvider):
             image=self._category_image(category) or self._known_image(category["slug"]),
         )
 
-    def _known_image(self, slug: str) -> MediaItemImage | None:
-        """Return the picture of a category that was opened before, if any."""
-        if not (url := self._images.get(slug)):
-            return None
+    def _known_image(self, slug: str) -> MediaItemImage:
+        """Return the picture of a category that was opened before, else the generic one."""
         return MediaItemImage(
-            provider=self.instance_id, type=ImageType.THUMB, path=url, remotely_accessible=True
+            provider=self.instance_id,
+            type=ImageType.THUMB,
+            path=self._images.get(slug, FALLBACK_IMAGE),
+            remotely_accessible=True,
         )
 
     def _category_image(self, category: dict[str, Any]) -> MediaItemImage | None:
