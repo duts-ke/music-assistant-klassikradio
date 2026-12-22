@@ -2,6 +2,10 @@
 
 Semantic versioning; a release is a GitHub release whose tag is the version.
 
+## 0.1.1
+
+- Fix Recently Played, which failed to open with the error `slug`.
+
 ## 0.1.0
 
 First public release, ported from a private repository.
