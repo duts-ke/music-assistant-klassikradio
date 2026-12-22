@@ -115,7 +115,9 @@ async def test_browse_root_is_one_request(provider: KlassikRadioProvider, calls:
 
 async def test_browsed_category_gives_the_root_its_picture(provider: KlassikRadioProvider) -> None:
     """A category that was opened shows its picture at the root."""
-    assert (await provider.browse("klassikradio://"))[0].image is None
+    items = await provider.browse("klassikradio://")
+    # the list of categories has no pictures, so all start with the generic one of the service
+    assert all(item.image and "/fallback/" in item.image.path for item in items)
     await provider.browse("klassikradio://radio-stations")
     image = (await provider.browse("klassikradio://"))[0].image
     assert image
@@ -127,7 +129,9 @@ async def test_browse_category_without_slug(provider: KlassikRadioProvider) -> N
     """A category whose answer lacks its slug opens and still gives the root its picture."""
     assert await provider.browse("klassikradio://recently-played")
     folders = await provider.browse("klassikradio://")
-    assert next(f for f in folders if f.item_id == "recently-played").image
+    image = next(f for f in folders if f.item_id == "recently-played").image
+    assert image
+    assert "/fallback/" not in image.path
 
 
 async def test_browse_category_group_lists_sub_categories(provider: KlassikRadioProvider) -> None:
