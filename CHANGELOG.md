@@ -2,6 +2,10 @@
 
 Semantic versioning; a release is a GitHub release whose tag is the version.
 
+## 0.1.2
+
+- Show the Klassik Radio logo on category folders you have not opened yet, instead of no image.
+
 ## 0.1.1
 
 - Fix Recently Played, which failed to open with the error `slug`.
