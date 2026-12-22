@@ -109,7 +109,7 @@ class KlassikRadioProvider(MusicProvider):
                 if item.get("itemType") == "category"
             ]
         category = await self._fetch_category(slug)
-        await self._remember(category)
+        await self._remember(slug, category)
         return [
             *(self._folder(path, sub) for sub in category.get("categories") or []),
             *(self._parse_radio(station) for station in category.get("stations") or []),
@@ -273,17 +273,17 @@ class KlassikRadioProvider(MusicProvider):
             )
         return station
 
-    async def _remember(self, category: dict[str, Any]) -> None:
+    async def _remember(self, slug: str, category: dict[str, Any]) -> None:
         """Keep the stations and the picture of a category that was opened."""
         stations = {str(s["id"]): s for s in category.get("stations") or []}
         image = self._category_image(category)
         if stations.items() <= self._stations.items() and (
-            image is None or self._images.get(category["slug"]) == image.path
+            image is None or self._images.get(slug) == image.path
         ):
             return
         self._stations.update(stations)
         if image is not None:
-            self._images[category["slug"]] = image.path
+            self._images[slug] = image.path
         await self.mass.cache.set(
             KNOWN_CACHE_KEY,
             {"stations": self._stations, "images": self._images},

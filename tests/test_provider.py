@@ -44,6 +44,8 @@ def _answer(path: str) -> Any:
     if path.startswith("private/song-url/"):
         return _fixture("song_url")
     slug = path.removeprefix("private/category/")
+    if slug == "recently-played":
+        return {key: value for key, value in _fixture("category_jazz").items() if key != "slug"}
     if (FIXTURES / f"category_{slug}.json").exists():
         return _fixture(f"category_{slug}")
     return {"slug": slug, "categories": [], "stations": []}
@@ -119,6 +121,13 @@ async def test_browsed_category_gives_the_root_its_picture(provider: KlassikRadi
     assert image
     assert image.path.endswith(".jpg")
     assert "/fallback/" not in image.path
+
+
+async def test_browse_category_without_slug(provider: KlassikRadioProvider) -> None:
+    """A category whose answer lacks its slug opens and still gives the root its picture."""
+    assert await provider.browse("klassikradio://recently-played")
+    folders = await provider.browse("klassikradio://")
+    assert next(f for f in folders if f.item_id == "recently-played").image
 
 
 async def test_browse_category_group_lists_sub_categories(provider: KlassikRadioProvider) -> None:
