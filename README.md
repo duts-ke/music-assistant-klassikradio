@@ -27,8 +27,9 @@ account.
 ### Limits
 
 - The service has no lookup of a station by id and the provider never walks its catalogue for one
-  action. It therefore knows the stations of the categories you opened under Browse (kept for 90
-  days). Open a category once before you search for a station in it or add it to your library.
+  action. It therefore knows the stations of the categories you opened under Browse, and keeps
+  them until you remove the provider. Open a category once before you search for a station in it or
+  add it to your library.
 - A song of a premium channel can only be looked up while it is among the last 500 the provider
   served.
 - Whether the account is premium is read when the provider logs in, so after a change of

@@ -177,6 +177,35 @@ async def test_known_stations_survive_a_restart(
     assert (await again.get_radio(PIANO_JAZZ)).name
 
 
+@pytest.mark.parametrize("persistent", [True, False], ids=["current", "stored by 0.1.2"])
+async def test_known_stations_survive_a_cleared_cache(
+    mass: MusicAssistant, provider: KlassikRadioProvider, *, persistent: bool
+) -> None:
+    """Clearing the cache, as the server does when any provider is removed, keeps the stations."""
+    await provider.browse("klassikradio://moods/jazz")
+    if not persistent:
+        known = await mass.cache.get("known", provider=provider.instance_id)
+        await mass.cache.set("known", known, provider=provider.instance_id)
+        await mass.unload_provider(provider.instance_id)
+        await mass.load_provider(provider.instance_id)
+    await mass.cache.clear()
+    await mass.unload_provider(provider.instance_id)
+    await mass.load_provider(provider.instance_id)
+    again = mass.get_provider(provider.instance_id)
+    assert isinstance(again, type(provider))
+    assert (await again.get_radio(PIANO_JAZZ)).name
+
+
+async def test_removed_provider_forgets_its_stations(
+    mass: MusicAssistant, provider: KlassikRadioProvider
+) -> None:
+    """Removing the provider leaves none of its stations in the cache."""
+    await provider.browse("klassikradio://moods/jazz")
+    assert await mass.cache.get("known", provider=provider.instance_id)
+    await mass.config.remove_provider_config(provider.instance_id)
+    assert await mass.cache.get("known", provider=provider.instance_id) is None
+
+
 async def test_live_station_streams_its_url(provider: KlassikRadioProvider) -> None:
     """A live station streams from the address the API gives, without its tracking context."""
     await provider.browse("klassikradio://radio-stations")
