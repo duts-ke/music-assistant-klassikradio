@@ -429,7 +429,12 @@ class KlassikRadioProvider(MusicProvider):
                 # a call that ran into the same expiry may have logged in meanwhile
                 if self._token == token:
                     # shortcut: logs in again instead of using the refresh token
-                    await self._login()
+                    try:
+                        await self._login()
+                    except LoginFailed as err:
+                        # only the user can solve this, more attempts could lock the account
+                        self.unload_with_error(err)
+                        raise
             return await self._request("GET", path, accept=accept)
 
     @throttle_with_retries
