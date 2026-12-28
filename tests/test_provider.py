@@ -9,6 +9,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import aiohttp
 import pytest
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 from music_assistant_models.enums import MediaType, ProviderTier, StreamType
 from music_assistant_models.errors import (
     LoginFailed,
@@ -23,6 +25,8 @@ from music_assistant.mass import MusicAssistant
 from tests import DOMAIN
 
 if TYPE_CHECKING:
+    from collections.abc import AsyncGenerator
+
     from music_assistant.providers.klassikradio.provider import KlassikRadioProvider
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -90,6 +94,95 @@ async def provider(mass: MusicAssistant, module: Any, calls: list[str]) -> Klass
     assert isinstance(prov, module.KlassikRadioProvider)
     calls.clear()
     return prov
+
+
+class Service:
+    """The web player and its API on a local server, for the code that makes the calls."""
+
+    def __init__(self) -> None:
+        """Start without a login."""
+        self.logins = 0
+        self.token = ""
+        self.song_calls: list[tuple[str | None, str | None]] = []
+        self.busy = 0
+
+    async def page(self, request: web.Request) -> web.Response:
+        """Return the page that holds the client key."""
+        return web.Response(text=PAGE)
+
+    async def login(self, request: web.Request) -> web.Response:
+        """Hand out a new token for the right password."""
+        self.logins += 1
+        account = {"username": "listener", "password": "secret"}
+        if request.headers.get("X-API-KEY") != "public-key" or await request.json() != account:
+            return web.Response(status=401)
+        self.token = f"jwt-{self.logins}"
+        return web.json_response({"token": self.token})
+
+    async def songs(self, request: web.Request) -> web.Response:
+        """Return songs to a call with the key and the current token, unless busy."""
+        headers = request.headers
+        self.song_calls.append((headers.get("X-API-KEY"), headers.get("Authorization")))
+        if self.song_calls[-1] != ("public-key", f"Bearer {self.token}"):
+            return web.Response(status=401)
+        if self.busy:
+            self.busy -= 1
+            return web.Response(status=429, headers={"Retry-After": "0"})
+        return web.json_response(_fixture("songs"))
+
+
+@pytest.fixture
+async def service(module: Any, monkeypatch: pytest.MonkeyPatch) -> AsyncGenerator[Service]:
+    """Run the service on a local server and point the provider at it."""
+    fake = Service()
+    app = web.Application()
+    app.router.add_get("/en", fake.page)
+    app.router.add_post("/en/api/login_check", fake.login)
+    app.router.add_get("/en/api/private/songs/{station}", fake.songs)
+    async with TestServer(app) as server:
+        site = str(server.make_url("")).rstrip("/")
+        monkeypatch.setattr(module, "SITE", site)
+        monkeypatch.setattr(module, "API", f"{site}/en/api")
+        yield fake
+
+
+async def _set_up(mass: MusicAssistant, password: str) -> Any:
+    """Go through the setup flow; return the provider, or None when it was refused."""
+    step = await mass.config.setup_provider(DOMAIN)
+    step = await mass.config.submit_setup_flow(
+        step.flow_id, {"username": "listener", "password": password}
+    )
+    return mass.get_provider(step.result["instance_id"]) if step.result else None
+
+
+async def test_wrong_password_is_refused(mass: MusicAssistant, service: Service) -> None:
+    """The setup does not finish with a password the service refuses."""
+    assert await _set_up(mass, "wrong") is None
+    assert service.logins == 1
+
+
+async def test_calls_send_key_and_token(mass: MusicAssistant, service: Service) -> None:
+    """A call carries the client key and the token of the login."""
+    provider = await _set_up(mass, "secret")
+    assert len(await provider.get_dynamic_radio_tracks(PIANO_JAZZ)) == 6
+    assert service.song_calls == [("public-key", "Bearer jwt-1")]
+
+
+async def test_expired_token_is_replaced(mass: MusicAssistant, service: Service) -> None:
+    """A call the service answers with 401 logs in again and is repeated with the new token."""
+    provider = await _set_up(mass, "secret")
+    service.token = "expired"
+    assert await provider.get_dynamic_radio_tracks(PIANO_JAZZ)
+    assert [token for _, token in service.song_calls] == ["Bearer jwt-1", "Bearer jwt-2"]
+
+
+async def test_busy_service_is_asked_again(mass: MusicAssistant, service: Service) -> None:
+    """A call the service answers with 429 is retried."""
+    provider = await _set_up(mass, "secret")
+    provider.throttler.initial_backoff = 0
+    service.busy = 1
+    assert await provider.get_dynamic_radio_tracks(PIANO_JAZZ)
+    assert len(service.song_calls) == 2
 
 
 async def test_provider_loads(mass: MusicAssistant) -> None:
