@@ -50,6 +50,8 @@ TIMEOUT = aiohttp.ClientTimeout(total=15)
 ACCEPT_V2 = "application/vnd.krs.api+json;version=2.0"
 ACCEPT_V3 = "application/vnd.krs.api+json;version=3.0"
 CATALOGUE_CACHE_SECONDS = 6 * 3600
+# changes with every station the user plays, so it is never served from the cache
+RECENTLY_PLAYED = "recently-played"
 # the stations and category pictures seen while browsing, kept for the lookups of the library
 KNOWN_CACHE_KEY = "known"
 KNOWN_CACHE_SECONDS = 10 * 365 * 24 * 3600
@@ -123,7 +125,10 @@ class KlassikRadioProvider(MusicProvider):
                 for item in await self._fetch_catalogue()
                 if item.get("itemType") == "category"
             ]
-        category = await self._fetch_category(slug)
+        if slug == RECENTLY_PLAYED:
+            category = await self._load_category(slug)
+        else:
+            category = await self._fetch_category(slug)
         await self._remember(slug, category)
         return [
             *(self._folder(path, sub) for sub in category.get("categories") or []),
@@ -319,7 +324,11 @@ class KlassikRadioProvider(MusicProvider):
 
     @use_cache(CATALOGUE_CACHE_SECONDS, allow_expired_cache=True)
     async def _fetch_category(self, slug: str) -> dict[str, Any]:
-        """Return a category with its sub categories and stations."""
+        """Return a category with its sub categories and stations, from the cache if it can."""
+        return await self._load_category(slug)
+
+    async def _load_category(self, slug: str) -> dict[str, Any]:
+        """Return a category with its sub categories and stations as they are now."""
         return dict(await self._get(f"private/category/{slug}", ACCEPT_V2))
 
     def _folder(self, path: str, category: dict[str, Any]) -> BrowseFolder:
