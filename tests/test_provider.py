@@ -274,6 +274,18 @@ async def test_expired_token_logs_in_once(
     logins.assert_awaited_once()
 
 
+async def test_refused_login_unloads_the_provider(
+    mass: MusicAssistant, provider: KlassikRadioProvider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A login that is refused later on, as after a new password, stops the provider."""
+    monkeypatch.setattr(provider, "_request", AsyncMock(side_effect=LoginFailed("refused")))
+    with pytest.raises(LoginFailed):
+        await provider.get_dynamic_radio_tracks(PIANO_JAZZ)
+    async with asyncio.timeout(10):
+        while mass.get_provider(provider.instance_id):  # noqa: ASYNC110 - the server has no event for it
+            await asyncio.sleep(0.1)
+
+
 def _response(status: int, headers: dict[str, str] | None = None) -> MagicMock:
     """Return the answer of the service with the given status."""
     response = MagicMock(spec=aiohttp.ClientResponse)
