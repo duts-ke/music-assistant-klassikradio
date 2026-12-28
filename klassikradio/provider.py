@@ -52,7 +52,7 @@ ACCEPT_V3 = "application/vnd.krs.api+json;version=3.0"
 CATALOGUE_CACHE_SECONDS = 6 * 3600
 # the stations and category pictures seen while browsing, kept for the lookups of the library
 KNOWN_CACHE_KEY = "known"
-KNOWN_CACHE_SECONDS = 90 * 24 * 3600
+KNOWN_CACHE_SECONDS = 10 * 365 * 24 * 3600
 # the service's own picture for a category without one
 FALLBACK_IMAGE = "https://krs3.fra1.cdn.digitaloceanspaces.com/images/fallback/krs-category.jpg"
 # the songs premium channels served, kept to look them up again
@@ -84,7 +84,20 @@ class KlassikRadioProvider(MusicProvider):
         known = await self.mass.cache.get(KNOWN_CACHE_KEY, provider=self.instance_id) or {}
         self._stations: dict[str, dict[str, Any]] = known.get("stations", {})
         self._images: dict[str, str] = known.get("images", {})
+        if known:
+            # versions up to 0.1.2 stored it as an entry that goes when the cache is cleared
+            await self._store_known()
         await self._login()
+
+    async def unload(self, is_removed: bool = False) -> None:  # noqa: FBT001, FBT002 - as the server declares it
+        """
+        Forget the known stations when the provider is removed.
+
+        :param is_removed: Whether the provider is removed from the configuration.
+        """
+        if is_removed:
+            await self.mass.cache.delete(KNOWN_CACHE_KEY, provider=self.instance_id)
+        await super().unload(is_removed)
 
     @property
     def max_concurrent_streams(self) -> None:
@@ -286,11 +299,17 @@ class KlassikRadioProvider(MusicProvider):
         self._stations.update(stations)
         if image is not None:
             self._images[slug] = image.path
+        await self._store_known()
+
+    async def _store_known(self) -> None:
+        """Store the known stations and pictures, which the library needs after a restart."""
         await self.mass.cache.set(
             KNOWN_CACHE_KEY,
             {"stations": self._stations, "images": self._images},
             expiration=KNOWN_CACHE_SECONDS,
             provider=self.instance_id,
+            # the server clears its cache whenever any provider is removed
+            persistent=True,
         )
 
     @use_cache(CATALOGUE_CACHE_SECONDS, allow_expired_cache=True)
