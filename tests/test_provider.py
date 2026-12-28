@@ -134,6 +134,18 @@ async def test_browse_category_without_slug(provider: KlassikRadioProvider) -> N
     assert "/fallback/" not in image.path
 
 
+async def test_recently_played_is_not_cached(
+    provider: KlassikRadioProvider, calls: list[str]
+) -> None:
+    """The recently played stations are asked for on every visit, other categories once."""
+    for slug in ("recently-played", "jazz"):
+        await provider.browse(f"klassikradio://{slug}")
+        await asyncio.sleep(0.1)  # the server stores a result in its cache in the background
+        await provider.browse(f"klassikradio://{slug}")
+    assert calls.count("private/category/recently-played") == 2
+    assert calls.count("private/category/jazz") == 1
+
+
 async def test_browse_category_group_lists_sub_categories(provider: KlassikRadioProvider) -> None:
     """A group of categories lists its sub categories with their pictures."""
     items = await provider.browse("klassikradio://moods")
