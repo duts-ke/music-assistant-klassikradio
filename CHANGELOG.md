@@ -2,6 +2,14 @@
 
 Semantic versioning; a release is a GitHub release whose tag is the version.
 
+## 0.1.3
+
+- Keep the stations you browsed when the server clears its cache and after 90 days, so stations in
+  your library keep playing.
+- Show the current stations under Recently Played instead of an old list.
+- Stop and ask you to sign in again when the service refuses your login, instead of trying again on
+  every action.
+
 ## 0.1.2
 
 - Show the Klassik Radio logo on category folders you have not opened yet, instead of no image.
